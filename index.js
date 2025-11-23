@@ -45,6 +45,10 @@ async function getRsvps() {
   }
 }
 
+const addParty = async () => {
+  
+}
+
 /** Updates state with all guests from the API */
 async function getGuests() {
   try {
@@ -151,7 +155,7 @@ const PartyForm = () => {
   $form.addEventListener(`submit`, (event) => {
     event.preventDefault();
     const formData = new FormData(event.target);
-    const postDate = new Date(formData.get(date)).toISOString();
+    const postDate = new Date(formData.get(`date`)).toISOString();
     const partyToAdd = {};
     partyToAdd.name = formData.get(`name`);
     partyToAdd.description = formData.get(`description`)
