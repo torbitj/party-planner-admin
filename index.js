@@ -129,6 +129,11 @@ function SelectedParty() {
     <button>Remove Party</button>
   `;
   $party.querySelector("GuestList").replaceWith(GuestList());
+  const $button = $party.querySelector(`button`);
+
+  $button.addEventListener(`click`, (event) => {
+    
+  })
 
   return $party;
 }
