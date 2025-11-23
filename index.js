@@ -45,8 +45,28 @@ async function getRsvps() {
   }
 }
 
-const addParty = async () => {
-  
+const addParty = async (party) => {
+  try {
+    const { name, description, date, location } = party;
+    const response = await fetch(API + `/events`, {
+      method: `POST`,
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        description: description,
+        date: date,
+        location: location
+      })
+    })
+    if (!response.ok) {
+      throw new Error(`Unable to add party`)
+    }
+    await getParties();
+  } catch (error) {
+    console.log(error);
+  }
 }
 
 /** Updates state with all guests from the API */
@@ -161,7 +181,7 @@ const PartyForm = () => {
     partyToAdd.description = formData.get(`description`)
     partyToAdd.date = postDate;
     partyToAdd.location = formData.get(`location`);
-    console.log(partyToAdd);
+    addParty(partyToAdd);
   })
   return $form;
 }
