@@ -70,9 +70,18 @@ const addParty = async (party) => {
 }
 
 const removeParty = async (id) => {
-  const response = await fetch(API + `/events/${id}`, {
-    method: `DELETE`
-  });
+  try {
+    const response = await fetch(API + `/events/${id}`, {
+      method: `DELETE`
+    });
+    if (!response.ok) {
+      throw new Error(`Unable to remove party`)
+    }
+    selectedParty = null;
+    await getParties();
+  } catch (error) {
+    console.log(error)
+  }
 }
 
 /** Updates state with all guests from the API */
