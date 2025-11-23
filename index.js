@@ -129,7 +129,23 @@ function GuestList() {
 }
 
 const PartyForm = () => {
-  
+  const $form = document.createElement(`form`);
+  $form.innerHTML = `
+  <label>
+    Name:
+    <input name="name" placeholder="Name" required />
+  </label>
+  <label>
+    Description:
+    <input name="description" placeholder="Description" required />
+  </label>
+  <label>
+    Date
+    <input type="date" name="date" required />
+  </label>
+  <label>
+    <input name="location" placeholder="Location" required />
+  </label>`;
 }
 
 // === Render ===
@@ -146,6 +162,7 @@ function render() {
         <h2>Party Details</h2>
         <SelectedParty></SelectedParty>
       </section>
+      <PartyForm></PartyForm>
     </main>
   `;
 
