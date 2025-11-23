@@ -69,6 +69,21 @@ const addParty = async (party) => {
   }
 }
 
+const removeParty = async (id) => {
+  try {
+    const response = await fetch(API + `/events/${id}`, {
+      method: `DELETE`
+    });
+    if (!response.ok) {
+      throw new Error(`Unable to remove party`)
+    }
+    selectedParty = null;
+    await getParties();
+  } catch (error) {
+    console.log(error)
+  }
+}
+
 /** Updates state with all guests from the API */
 async function getGuests() {
   try {
@@ -126,8 +141,14 @@ function SelectedParty() {
     <address>${selectedParty.location}</address>
     <p>${selectedParty.description}</p>
     <GuestList></GuestList>
+    <button>Remove Party</button>
   `;
   $party.querySelector("GuestList").replaceWith(GuestList());
+  const $button = $party.querySelector(`button`);
+
+  $button.addEventListener(`click`, (event) => {
+    removeParty(selectedParty.id);
+  })
 
   return $party;
 }
