@@ -69,6 +69,12 @@ const addParty = async (party) => {
   }
 }
 
+const removeParty = async (id) => {
+  const response = await fetch(API + `/events/${id}`, {
+    method: `DELETE`
+  });
+}
+
 /** Updates state with all guests from the API */
 async function getGuests() {
   try {
@@ -132,7 +138,7 @@ function SelectedParty() {
   const $button = $party.querySelector(`button`);
 
   $button.addEventListener(`click`, (event) => {
-    
+    removeParty(selectedParty.id);
   })
 
   return $party;
