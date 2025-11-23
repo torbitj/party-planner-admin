@@ -145,7 +145,21 @@ const PartyForm = () => {
   </label>
   <label>
     <input name="location" placeholder="Location" required />
-  </label>`;
+  </label>
+  <button>Add Party</button>`;
+
+  $form.addEventListener(`submit`, (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    const postDate = new Date(formData.get(date)).toISOString();
+    const partyToAdd = {};
+    partyToAdd.name = formData.get(`name`);
+    partyToAdd.description = formData.get(`description`)
+    partyToAdd.date = postDate;
+    partyToAdd.location = formData.get(`location`);
+    console.log(partyToAdd);
+  })
+  return $form;
 }
 
 // === Render ===
@@ -162,12 +176,16 @@ function render() {
         <h2>Party Details</h2>
         <SelectedParty></SelectedParty>
       </section>
-      <PartyForm></PartyForm>
+      <section>
+        <h2>New Party Form</h2>
+        <PartyForm></PartyForm>
+      </section>
     </main>
   `;
 
   $app.querySelector("PartyList").replaceWith(PartyList());
   $app.querySelector("SelectedParty").replaceWith(SelectedParty());
+  $app.querySelector(`PartyForm`).replaceWith(PartyForm());
 }
 
 async function init() {
